@@ -541,7 +541,8 @@
           `OAUTH_AUTHORIZATION_SERVER=${baseUrl}`,
           `OAUTH_JWT_SECRET=${oauthSecret}`,
           `OAUTH_AUTH_PASSWORD=${authPassword}`,
-          "OAUTH_SCOPES=vault.read",
+          "OAUTH_SCOPES=vault:read local:access",
+          "MCP_REMOTE_LOCAL_FS_ENABLED=true",
           "ALLOWED_ORIGINS=https://chatgpt.com,https://chat.openai.com,https://claude.ai,http://localhost:6274,http://127.0.0.1:6274",
         ].join("\n");
         const bundle = {
