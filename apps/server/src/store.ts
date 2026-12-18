@@ -20,7 +20,7 @@ import type {
   VaultSummary,
   WriteProposal,
   WriteProposalStatus,
-} from "@vault-mcp/core";
+} from "../../../packages/core/dist/index.js";
 import {
   activeProjects,
   debugSearch,
@@ -38,7 +38,7 @@ import {
   searchSections,
   searchVault,
   summarizeIndexPolicy,
-} from "@vault-mcp/core";
+} from "../../../packages/core/dist/index.js";
 import { getPostgresMigrationIds, runPostgresMigrations } from "./migrations.js";
 
 export type IndexHealth = {
