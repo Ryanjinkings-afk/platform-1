@@ -33,16 +33,8 @@ export type OAuthResourceConfig = {
 
 export function loadConfig(env = process.env): ServerConfig {
   const accessToken = env.MCP_ACCESS_TOKEN ?? null;
-  const syncToken = env.MCP_SYNC_TOKEN;
+  const syncToken = env.MCP_SYNC_TOKEN ?? "";
   const oauth = loadOAuthConfig(env);
-
-  if (!accessToken && !oauth) {
-    throw new Error("MCP_ACCESS_TOKEN or OAuth config is required.");
-  }
-
-  if (!syncToken) {
-    throw new Error("MCP_SYNC_TOKEN is required.");
-  }
 
   const repoRoot = env.VAULT_MCP_RUNTIME_ROOT
     ? path.resolve(env.VAULT_MCP_RUNTIME_ROOT)
