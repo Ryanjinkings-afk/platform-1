@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { LocalFsAccessMode, LocalFsPolicy, LocalFsWriteOperation } from "@vault-mcp/core";
+import type { LocalFsAccessMode, LocalFsPolicy, LocalFsWriteOperation } from "../../../packages/core/dist/index.js";
 
 export type ServerConfig = {
   host: string;
@@ -33,16 +33,8 @@ export type OAuthResourceConfig = {
 
 export function loadConfig(env = process.env): ServerConfig {
   const accessToken = env.MCP_ACCESS_TOKEN ?? null;
-  const syncToken = env.MCP_SYNC_TOKEN;
+  const syncToken = env.MCP_SYNC_TOKEN ?? "";
   const oauth = loadOAuthConfig(env);
-
-  if (!accessToken && !oauth) {
-    throw new Error("MCP_ACCESS_TOKEN or OAuth config is required.");
-  }
-
-  if (!syncToken) {
-    throw new Error("MCP_SYNC_TOKEN is required.");
-  }
 
   const repoRoot = env.VAULT_MCP_RUNTIME_ROOT
     ? path.resolve(env.VAULT_MCP_RUNTIME_ROOT)
@@ -51,7 +43,8 @@ export function loadConfig(env = process.env): ServerConfig {
     ? path.resolve(repoRoot, env.INDEX_FILE)
     : path.join(repoRoot, "data/index.json");
   const localFsAuditFile = normalizeOptionalPath(env.LOCAL_FS_AUDIT_FILE, path.join(path.dirname(indexFile), "local-fs-audit.jsonl"), repoRoot);
-  const publicBaseUrl = (env.PUBLIC_BASE_URL ?? "http://127.0.0.1:3333").replace(/\/$/, "");
+  const vercelBaseUrl = env.VERCEL_URL ? `https://${env.VERCEL_URL}` : undefined;
+  const publicBaseUrl = (env.PUBLIC_BASE_URL ?? vercelBaseUrl ?? "http://127.0.0.1:3333").replace(/\/$/, "");
 
   return {
     host: env.HOST ?? "127.0.0.1",
