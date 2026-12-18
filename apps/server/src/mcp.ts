@@ -8,8 +8,8 @@ import * as z from "zod/v4";
 import type { UserAuthContext } from "./auth.js";
 import type { ServerConfig } from "./config.js";
 import type { IndexStore } from "./store.js";
-import { DEFAULT_TENANT_ID, LOCAL_FS_TOOL_NAMES, LOCAL_FS_WRITE_OPERATIONS } from "@vault-mcp/core";
-import type { LocalAccessRequest, LocalAgentStatus, LocalFsPolicy, LocalFsToolName, WriteOperation, WriteProposal } from "@vault-mcp/core";
+import { DEFAULT_TENANT_ID, LOCAL_FS_TOOL_NAMES, LOCAL_FS_WRITE_OPERATIONS } from "../../../packages/core/dist/index.js";
+import type { LocalAccessRequest, LocalAgentStatus, LocalFsPolicy, LocalFsToolName, WriteOperation, WriteProposal } from "../../../packages/core/dist/index.js";
 
 const CHATGPT_RESULTS_TEMPLATE_URI = "ui://vault-mcp/results-v2.html";
 
