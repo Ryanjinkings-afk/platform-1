@@ -1,6 +1,6 @@
 {
   "installCommand": "npm ci",
-  "buildCommand": "npm run build",
+  "buildCommand": "npm run build --workspace @vault-mcp/core && npm run build --workspace @vault-mcp/server && npm run check:api",
   "functions": {
     "api/index.ts": {
       "maxDuration": 60
