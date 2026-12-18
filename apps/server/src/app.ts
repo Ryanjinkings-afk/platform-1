@@ -22,7 +22,7 @@ import {
   type SyncPayload,
   type WriteOperation,
   type WriteProposalStatus,
-} from "@vault-mcp/core";
+} from "../../../packages/core/dist/index.js";
 
 const publicDir = path.resolve(process.cwd(), "public");
 const WRITE_OPERATIONS = new Set<WriteOperation>(["append_to_note", "replace_note", "create_note", "update_frontmatter", "rename_note"]);
