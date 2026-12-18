@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { LocalFsAccessMode, LocalFsPolicy, LocalFsWriteOperation } from "@vault-mcp/core";
+import type { LocalFsAccessMode, LocalFsPolicy, LocalFsWriteOperation } from "../../../packages/core/dist/index.js";
 
 export type ServerConfig = {
   host: string;
