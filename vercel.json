@@ -4,11 +4,7 @@
   "functions": {
     "api/index.ts": {
       "maxDuration": 60,
-      "includeFiles": [
-        "packages/core/package.json",
-        "packages/core/dist/**",
-        "node_modules/@vault-mcp/core/**"
-      ]
+      "includeFiles": "{packages/core/package.json,packages/core/dist/**,node_modules/@vault-mcp/core/**}"
     }
   },
   "rewrites": [
