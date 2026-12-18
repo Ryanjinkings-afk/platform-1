@@ -10,7 +10,7 @@ FROM deps AS build
 COPY tsconfig.json tsconfig.base.json ./
 COPY apps apps
 COPY packages packages
-RUN npm run build
+RUN npm run build --workspace @vault-mcp/core && npm run build --workspace @vault-mcp/server && npm run build --workspace @vault-mcp/cli
 
 FROM node:24-slim AS runtime
 ENV NODE_ENV=production
