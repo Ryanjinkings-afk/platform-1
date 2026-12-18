@@ -43,7 +43,8 @@ export function loadConfig(env = process.env): ServerConfig {
     ? path.resolve(repoRoot, env.INDEX_FILE)
     : path.join(repoRoot, "data/index.json");
   const localFsAuditFile = normalizeOptionalPath(env.LOCAL_FS_AUDIT_FILE, path.join(path.dirname(indexFile), "local-fs-audit.jsonl"), repoRoot);
-  const publicBaseUrl = (env.PUBLIC_BASE_URL ?? "http://127.0.0.1:3333").replace(/\/$/, "");
+  const vercelBaseUrl = env.VERCEL_URL ? `https://${env.VERCEL_URL}` : undefined;
+  const publicBaseUrl = (env.PUBLIC_BASE_URL ?? vercelBaseUrl ?? "http://127.0.0.1:3333").replace(/\/$/, "");
 
   return {
     host: env.HOST ?? "127.0.0.1",
